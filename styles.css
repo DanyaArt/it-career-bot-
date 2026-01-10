@@ -896,7 +896,58 @@ body {
 }
 
 .uni-empty {
-	text-align: center;
-	color: #6b7280;
-	padding: 2rem 0;
+    text-align: center;
+    color: #6b7280;
+    padding: 2rem 0;
 } 
+
+/* Специализация — страница описания */
+#specDetail {
+    display: flex;
+    justify-content: center;
+    padding-top: 1rem;
+}
+
+.spec-detail-card {
+    max-width: 860px;
+    text-align: left;
+    padding: 2.6rem 2.8rem;
+    margin: 0 auto;
+}
+
+.spec-detail-card h2 {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.long-text {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: #374151;
+}
+
+.long-text p {
+    margin-bottom: 0.9rem;
+}
+
+@media (max-width: 768px) {
+    .spec-detail-card {
+        max-width: 100%;
+        padding: 1.8rem;
+    }
+    .long-text {
+        font-size: 0.98rem;
+        line-height: 1.65;
+    }
+}
+
+/* Кнопка "На главную" внутри карточки специализации — сделать контрастной */
+.spec-detail-card .btn-secondary {
+    color: #2563eb;
+    border-color: #2563eb;
+}
+
+.spec-detail-card .btn-secondary:hover {
+    background: #2563eb;
+    color: #ffffff;
+}

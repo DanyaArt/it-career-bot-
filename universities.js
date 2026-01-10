@@ -142,6 +142,25 @@
 		});
 	}
 
+	function applyInitialSpecFromQuery(){
+		const params = new URLSearchParams(window.location.search);
+		const specParam = params.get('spec');
+		if (specParam && specializations.includes(specParam)) {
+			specFilter.value = specParam;
+			applyFilters();
+			return true;
+		}
+		return false;
+	}
+
+	function postLoadInit(){
+		populateSpecs();
+		initEvents();
+		if (!applyInitialSpecFromQuery()) {
+			render(universities);
+		}
+	}
+
 	function initEvents(){
 		searchInput.addEventListener('input', applyFilters);
 		specFilter.addEventListener('change', applyFilters);
@@ -155,9 +174,7 @@
 		if (window.EMBEDDED_UNIVERSITIES && window.EMBEDDED_UNIVERSITIES.length > 0) {
 			console.log('✅ Использую встроенные данные, вузов:', window.EMBEDDED_UNIVERSITIES.length);
 			universities = window.EMBEDDED_UNIVERSITIES;
-			populateSpecs();
-			initEvents();
-			render(universities);
+			postLoadInit();
 			return;
 		}
 		
@@ -177,9 +194,7 @@
 				const data = JSON.parse(text);
 				console.log('✅ JSON успешно распарсен, вузов:', data.length);
 				universities = Array.isArray(data) ? data : [];
-				populateSpecs();
-				initEvents();
-				render(universities);
+				postLoadInit();
 			} catch (parseError) {
 				console.error('❌ Ошибка парсинга JSON:', parseError);
 				throw parseError;
@@ -190,9 +205,7 @@
 			console.log('🔄 Переключаюсь на демо-данные...');
 			// Показываем демо-данные если не удалось загрузить
 			universities = getDemoData();
-			populateSpecs();
-			initEvents();
-			render(universities);
+			postLoadInit();
 		});
 	}
 
@@ -232,4 +245,4 @@
 	} else {
 		loadData();
 	}
-})(); 
+})();
